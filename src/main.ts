@@ -1,5 +1,11 @@
 import "./style.css";
 
+// The frontend is hosted separately (GitHub Pages) from the API (Supabase Edge Function),
+// since Supabase forces text/plain + a sandboxed CSP on any *.supabase.co response when a
+// browser navigates to it directly -- but ordinary fetch()/XHR calls are unaffected, so the
+// API works fine cross-origin as long as it sends CORS headers (see index.template.ts).
+const API_BASE = "https://ibvcyzonlrwzuqcdgpwc.supabase.co/functions/v1/app";
+
 declare global {
   interface Window {
     TossPayments: (clientKey: string) => TossPaymentsInstance;
@@ -115,7 +121,7 @@ let paymentsDisabled = false;
 
 async function loadConfig() {
   try {
-    const res = await fetch("/api/config");
+    const res = await fetch(`${API_BASE}/api/config`);
     const data = await res.json();
     if (!res.ok || !data.clientKey) {
       paymentsDisabled = true;
@@ -179,7 +185,7 @@ async function openPaymentModal(planId: Plan["id"]) {
   setModalError(null);
 
   try {
-    const orderRes = await fetch("/api/orders", {
+    const orderRes = await fetch(`${API_BASE}/api/orders`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ planId }),
@@ -254,7 +260,7 @@ async function loadStats() {
   refreshBtn.disabled = true;
   refreshBtn.textContent = "불러오는 중...";
   try {
-    const res = await fetch("/api/stats");
+    const res = await fetch(`${API_BASE}/api/stats`);
     const data = await res.json();
     if (!res.ok) throw new Error(data.message || "통계를 불러오지 못했습니다.");
 
@@ -323,7 +329,7 @@ async function handlePaymentRedirect() {
 
     if (paymentKey && orderId && amount) {
       try {
-        const res = await fetch("/api/payments/confirm", {
+        const res = await fetch(`${API_BASE}/api/payments/confirm`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ paymentKey, orderId, amount: Number(amount) }),

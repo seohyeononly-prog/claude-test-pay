@@ -37,10 +37,24 @@ const PLANS: Record<PlanId, { name: string; amount: number }> = {
   insight: { name: "인사이트", amount: 3000 },
 };
 
+// CORS: the frontend is hosted on a different origin (GitHub Pages), since Supabase
+// forces a sandboxed response on any *.supabase.co page a browser navigates to directly.
+// Plain fetch()/XHR calls (which is all the API ever receives) are unaffected by that,
+// so cross-origin API access just needs these headers.
+const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type",
+};
+
 function json(body: unknown, init: ResponseInit = {}): Response {
   return new Response(JSON.stringify(body), {
     ...init,
-    headers: { "Content-Type": "application/json; charset=utf-8", ...(init.headers ?? {}) },
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      ...CORS_HEADERS,
+      ...(init.headers ?? {}),
+    },
   });
 }
 
@@ -292,6 +306,9 @@ Deno.serve(async (req: Request) => {
   if (pathname.startsWith("/app")) pathname = pathname.slice(4) || "/";
 
   try {
+    if (req.method === "OPTIONS" && pathname.startsWith("/api/")) {
+      return new Response(null, { status: 204, headers: CORS_HEADERS });
+    }
     if (pathname === "/api/config" && req.method === "GET") {
       return handleConfig();
     }
