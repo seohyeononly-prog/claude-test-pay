@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="매일 중요한 AI 트렌드를 선별해 카카오톡으로 보내드리는 구독 서비스, AI리더" />
+  <title>AI리더 — 매일 아침, AI 트렌드를 카카오톡으로</title>
+  <script src="https://js.tosspayments.com/v2/standard"></script>
+</head>
+<body>
+  <div id="app">
+    <header class="nav">
+      <div class="nav-inner container">
+        <a class="brand" href="#top">AI<span>리더</span></a>
+        <nav class="nav-links">
+          <a href="#features">서비스 소개</a>
+          <a href="#pricing">요금제</a>
+          <a href="#dashboard">구독 현황</a>
+        </nav>
+        <a class="btn btn-primary btn-sm" href="#pricing">지금 구독하기</a>
+      </div>
+    </header>
+
+    <main>
+      <section id="top" class="hero">
+        <div class="container hero-inner">
+          <span class="badge">평일 아침 8시 · 카카오톡 자동 발송</span>
+          <h1>매일 아침, 꼭 필요한<br />AI 트렌드만 골라드립니다</h1>
+          <p class="hero-sub">
+            수십 개의 뉴스와 논문 속에서 오늘 알아야 할 AI 소식만 선별하고 요약해서
+            카카오톡으로 보내드리는 구독 뉴스레터, AI리더.
+          </p>
+          <div class="hero-cta">
+            <a href="#pricing" class="btn btn-primary btn-lg">요금제 보기</a>
+            <a href="#features" class="btn btn-ghost btn-lg">서비스 살펴보기</a>
+          </div>
+          <p class="hero-note">테스트 결제이며 실제 출금과 자동 재결제가 없습니다.</p>
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <div class="container">
+          <h2 class="section-title">왜 AI리더인가요?</h2>
+          <p class="section-sub">바쁜 하루 속에서도 AI 트렌드를 놓치지 않도록, 핵심만 정리해 드립니다.</p>
+          <div class="feature-grid">
+            <div class="feature-card">
+              <div class="feature-icon">☕</div>
+              <h3>매일 아침 8시</h3>
+              <p>평일 오전 출근길, 카카오톡으로 오늘의 AI 뉴스가 도착합니다.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">✂️</div>
+              <h3>3줄 핵심 요약</h3>
+              <p>긴 기사도 3줄로 압축. 핵심 키워드까지 함께 정리해 드립니다.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">🌐</div>
+              <h3>국내외 트렌드</h3>
+              <p>국내 뉴스부터 해외 산업 동향, 논문, 오픈소스까지 폭넓게 다룹니다.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">📊</div>
+              <h3>업무 적용 포인트</h3>
+              <p>단순 정보 전달을 넘어, 실무에 바로 적용할 수 있는 인사이트를 제공합니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing" class="section section-alt">
+        <div class="container">
+          <h2 class="section-title">나에게 맞는 요금제를 선택하세요</h2>
+          <p class="section-sub">언제든 해지 가능한 단건 테스트 결제로 서비스를 체험해보세요.</p>
+          <div id="pricing-grid" class="pricing-grid"></div>
+          <p class="pricing-note">
+            ⚠️ 본 결제는 토스페이먼츠 테스트 환경에서 진행되는 <strong>1회성 테스트 결제</strong>입니다.
+            실제 금액이 출금되지 않으며, 자동으로 재결제되지 않습니다.
+          </p>
+        </div>
+      </section>
+
+      <section id="dashboard" class="section">
+        <div class="container">
+          <div class="dashboard-head">
+            <div>
+              <h2 class="section-title">실시간 구독 현황</h2>
+              <p class="section-sub">지금까지의 테스트 구독 데이터를 누구나 확인할 수 있습니다.</p>
+            </div>
+            <button id="refresh-btn" class="btn btn-ghost btn-sm" type="button">새로고침</button>
+          </div>
+
+          <div id="stats-summary" class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">전체 활성 테스트 구독</span>
+              <span class="stat-value" id="stat-active">-</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">성공한 테스트 결제</span>
+              <span class="stat-value" id="stat-success">-</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">전체 테스트 승인 금액</span>
+              <span class="stat-value" id="stat-amount">-</span>
+            </div>
+          </div>
+
+          <div id="stats-plans" class="plan-stats-grid"></div>
+
+          <div class="recent-payments">
+            <h3>최근 성공한 테스트 결제</h3>
+            <div id="recent-list" class="recent-list">
+              <p class="empty-state">아직 결제 내역이 없습니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <a class="brand" href="#top">AI<span>리더</span></a>
+          <p class="footer-desc">매일 중요한 AI 트렌드를 선별하고 요약해 카카오톡으로 보내드립니다.</p>
+        </div>
+        <p class="footer-disclaimer">
+          본 사이트의 모든 결제는 토스페이먼츠 테스트 환경에서 이루어지는 <strong>테스트 결제</strong>입니다.
+          실제 상품·서비스 결제가 아니며, 실제 출금과 자동 재결제가 발생하지 않습니다.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <div id="payment-modal" class="modal-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button id="modal-close" class="modal-close" type="button" aria-label="닫기">&times;</button>
+      <h3 id="modal-title">구독 신청</h3>
+      <p id="modal-plan-desc" class="modal-plan-desc"></p>
+      <p class="modal-disclaimer">테스트 결제이며 실제 출금과 자동 재결제가 없습니다.</p>
+      <div id="payment-method"></div>
+      <div id="agreement"></div>
+      <button id="pay-btn" class="btn btn-primary btn-lg btn-block" type="button">테스트 결제 진행하기</button>
+      <p id="modal-error" class="modal-error" hidden></p>
+    </div>
+  </div>
+
+  <div id="result-toast" class="toast" hidden></div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
